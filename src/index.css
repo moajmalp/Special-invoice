@@ -3,6 +3,11 @@
 /* Enable class-based dark mode selector (e.g. dark:bg-slate-900 triggers when parent has class .dark) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+html, body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 @media print {
   /* Hide the header, form panel, toast notifications, and buttons */
   header,
@@ -21,6 +26,7 @@
     padding: 0 !important;
     width: 210mm !important;
     height: 297mm !important;
+    overflow: visible !important;
   }
 
   main {
@@ -32,14 +38,19 @@
   main > section:last-of-type {
     width: 100% !important;
     padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
     background: transparent !important;
     display: block !important;
   }
 
   /* Force invoice container to A4 page dimensions */
   #invoice-preview {
+    display: flex !important;
     width: 210mm !important;
+    max-width: 210mm !important;
     height: 297mm !important;
+    min-height: 297mm !important;
     padding: 20mm !important;
     margin: 0 !important;
     border: none !important;
@@ -49,6 +60,21 @@
     color: black !important;
     box-sizing: border-box !important;
     page-break-after: avoid;
+  }
+
+  /* Ensure customer name row stays inline on A4 print regardless of viewport width */
+  #invoice-preview .customer-row {
+    flex-wrap: nowrap !important;
+  }
+
+  #invoice-preview .customer-row-name {
+    order: 2 !important;
+    width: auto !important;
+    flex: 1 1 0% !important;
+  }
+
+  #invoice-preview .customer-row-ar {
+    order: 3 !important;
   }
 
   /* Define physical page settings for the printer */
